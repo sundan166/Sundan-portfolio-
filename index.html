@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sundan Thakur | Portfolio</title>
+  <meta name="description" content="Portfolio of Sundan M. Thakur – B.Com student skilled in Tally, Excel, MS Office, GST & Taxation, and data entry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --card:#11151a; --muted:#9fb0c0; --text:#e8eef5; --brand:#4da3ff; --accent:#79ffa7; --ring:#2a3540;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--text);
+      background:radial-gradient(1200px 600px at 80% -10%,rgba(77,163,255,.25),transparent 40%),
+                 radial-gradient(900px 500px at 10% 110%,rgba(121,255,167,.18),transparent 35%),
+                 var(--bg);
+      line-height:1.6; letter-spacing:.2px;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1100px; margin:0 auto; padding:0 20px}/* Nav */
+nav{position:sticky; top:0; z-index:40; backdrop-filter:saturate(180%) blur(10px);
+    background:rgba(11,13,16,.6); border-bottom:1px solid #1b2230}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.nav-brand{font-weight:700; letter-spacing:.3px}
+.nav-links{display:flex; align-items:center}
+.nav-links a{margin-left:18px; padding:10px 14px; border-radius:12px}
+.nav-toggle{display:none; background:transparent; border:1px solid #2b3a4a; color:var(--text); padding:10px 12px; border-radius:10px; font-weight:700}
+.nav-brand{font-weight:700; letter-spacing:.3px}
+.nav-links a{margin-left:18px; padding:8px 12px; border-radius:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; background:var(--brand); color:#031426; padding:10px 14px; border-radius:12px; font-weight:600; border:1px solid #6fb6ff; box-shadow:0 8px 20px rgba(77,163,255,.25)}
+.btn:hover{transform:translateY(-1px)}
+.btn-outline{background:transparent; color:var(--text); border:1px solid #2b3a4a}
+
+/* Hero */
+.hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; padding:56px 0 24px}
+.hero h1{font-size:clamp(28px, 4vw, 44px); line-height:1.15; margin:0 0 10px}
+.hero p{color:var(--muted); margin:0 0 22px}
+.tag{display:inline-block; padding:6px 10px; background:#0f1318; border:1px solid #263141; border-radius:999px; color:#b8c6d3; font-size:13px}
+.cta{display:flex; gap:12px; flex-wrap:wrap}
+.avatar{
+  width:min(260px, 80vw); height:min(260px, 80vw); border-radius:20px; object-fit:cover; border:1px solid #2b3a4a;
+  box-shadow:0 12px 50px rgba(0,0,0,.35); justify-self:end
+}
+
+/* Cards */
+.grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+.card{grid-column:span 12; background:linear-gradient(180deg,rgba(18,22,28,.9),rgba(13,16,20,.9));
+      border:1px solid #1f2a39; border-radius:16px; padding:18px; box-shadow:0 8px 25px rgba(0,0,0,.25)}
+.card h3{margin:0 0 8px}
+.card p{margin:6px 0 0; color:var(--muted)}
+
+/* Sections */
+section{padding:26px 0}
+section h2{font-size:22px; margin:0 0 14px}
+
+/* Skills */
+.chips{display:flex; gap:10px; flex-wrap:wrap}
+.chip{background:#121820; border:1px solid #29374a; color:#cfe1f0; padding:9px 12px; border-radius:12px; font-weight:600}
+
+/* Timeline */
+.timeline{position:relative; padding-left:16px}
+.timeline::before{content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:#273445}
+.t-item{position:relative; padding:10px 0 10px 18px}
+.t-item::before{content:""; position:absolute; left:-1px; top:14px; width:10px; height:10px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px #142032}
+.t-title{font-weight:700}
+.muted{color:var(--muted)}
+
+/* Contact */
+.contact{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+.contact .card{grid-column:span 6}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr; align-items:center}
+  .avatar{justify-self:start}
+  .contact .card{grid-column:span 12}
+}
+@media (max-width:720px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{position:absolute; right:20px; top:58px; background:#0f1318; border:1px solid #1f2a39; border-radius:12px; padding:10px; display:none; flex-direction:column; min-width:200px}
+  .nav-links a{margin:6px 0; padding:10px 12px}
+  .nav-links.open{display:flex}
+}
+  .avatar{justify-self:start}
+  .contact .card{grid-column:span 12}
+}
+
+/* Subtle animations */
+.reveal{opacity:0; transform:translateY(12px); transition:all .6s ease}
+.reveal.show{opacity:1; transform:none}
+.ring{outline:2px solid var(--ring); outline-offset:4px}
+footer{padding:28px 0 40px; color:#92a3b5; text-align:center}
+
+  </style>  <!-- Improved mobile meta -->  <meta name="theme-color" content="#0b0d10" />
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="nav-brand">Sundan Thakur</div>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰ Menu</button>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="btn-outline">Contact</a>
+        <a class="btn" href="SUNDAN_T RESUME 777.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </nav>  <header class="wrap hero">
+    <div>
+      <span class="tag">B.Com student • Accounting • Back office</span>
+      <h1>Entry‑level accounting & data entry professional</h1>
+      <p>
+        Motivated and detail‑oriented B.Com student seeking an opportunity in accounting,
+        billing, data entry, or back‑office operations. Comfortable with Tally Prime/ERP 9,
+        Advanced Excel, and MS Office. Basic knowledge of GST and taxation.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn btn-outline" href="mailto:thakursundan166@gmail.com">Email</a>
+      </div>
+    </div>
+    <img class="avatar ring" src="profile.jpg" alt="Sundan Thakur portrait" />
+  </header>  <main class="wrap">
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <div class="grid">
+        <div class="card" style="grid-column:span 8">
+          <h3>What I bring</h3>
+          <p>
+            Strong attention to detail, good communication, and a habit of staying organized
+            and on time. I enjoy learning new tools and working with data to keep
+            processes clean and accurate.
+          </p>
+        </div>
+        <div class="card" style="grid-column:span 4">
+          <h3>Quick facts</h3>
+          <p>Languages: Hindi, English</p>
+          <p>Typing speed: 30+ WPM</p>
+          <p>Location: Nallasopara (East), Maharashtra</p>
+          <p style="margin-top:8px"><a class="btn btn-outline" href="#contact">Get in touch</a></p>
+        </div>
+      </div>
+    </section><section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="chips">
+    <span class="chip">Tally Prime & ERP 9</span>
+    <span class="chip">Accounting & Billing</span>
+    <span class="chip">Advanced Excel</span>
+    <span class="chip">Data Handling & Formatting</span>
+    <span class="chip">MS Word</span>
+    <span class="chip">MS Excel</span>
+    <span class="chip">PowerPoint</span>
+    <span class="chip">GST & Taxation (Basics)</span>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <h2>Education</h2>
+  <div class="card">
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-title">Bachelor of Commerce (B.Com) — 2026</div>
+        <div class="muted">Abhinav Degree College</div>
+      </div>
+      <div class="t-item">
+        <div class="t-title">HSC — 2023 • 72.33%</div>
+        <div class="muted">T.V.M. High School & Jr. College</div>
+      </div>
+      <div class="t-item">
+        <div class="t-title">SSC — 2021 • 86.60%</div>
+        <div class="muted">T.V.M. High School & Jr. College</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <div class="contact">
+    <div class="card">
+      <h3>Contact</h3>
+      <p><strong>Phone:</strong> <a href="tel:7769033993">7769033993</a></p>
+      <p><strong>Email:</strong> <a href="mailto:thakursundan166@gmail.com">thakursundan166@gmail.com</a></p>
+      <p class="muted">Tap to call or mail.</p>
+      <p style="margin-top:10px"><a class="btn" style="background:#25D366; border-color:#25D366; color:#063e1c; font-weight:600" href="https://wa.me/917769033993" target="_blank">💬 WhatsApp</a></p></p>
+    </div>
+    <div class="card">
+      <h3>Address</h3>
+      <p>101, Jai Mata Di Apartment, 90 ft Road, Pragati Nagar,<br/> Nallasopara (East), Maharashtra — 401209</p>
+      <p class="muted">Available in Mumbai region.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Quick message</h3>
+    <form onsubmit="window.location.href='mailto:thakursundan166@gmail.com?subject=Job%20enquiry%20from%20portfolio&body='+encodeURIComponent(document.getElementById('msg').value); return false;">
+      <label for="msg" class="muted">Write a short message and your contact number:</label>
+      <textarea id="msg" rows="4" style="width:100%; margin-top:8px; border-radius:10px; padding:10px; background:#0f1318; color:var(--text); border:1px solid #263141"></textarea>
+      <div style="margin-top:10px"><button class="btn" type="submit">Send via Email</button></div>
+    </form>
+  </div>
+  <p class="muted">You can also attach the PDF resume using the button in the navbar.</p>
+</section>
+
+  </main>  <footer>
+    © <span id="year"></span> Sundan M. Thakur. Built with clean HTML & CSS.
+  </footer>  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} })
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} })
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Mobile: close menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+      document.querySelector('.nav-links').classList.remove('open');
+    }))
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script></body>
+</html>
